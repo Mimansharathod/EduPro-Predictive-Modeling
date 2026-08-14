@@ -40,9 +40,8 @@ try:
 
     col1, col2, col3 = st.columns(3)
 
-    with col1:
-        st.metric("Total Courses", df["CourseID"].nunique())
-
+   with col1:
+    st.metric("Total Courses", len(df))
     with col2:
         st.metric("Total Records", len(df))
 
