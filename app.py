@@ -21,12 +21,14 @@ st.write(
 
 st.divider()
 
+
 # ==========================================
 # LOAD DATA
 # ==========================================
 @st.cache_data
 def load_data():
     return pd.read_excel("EduPro Online Platform.xlsx")
+
 
 try:
     df = load_data()
@@ -40,8 +42,9 @@ try:
 
     col1, col2, col3 = st.columns(3)
 
-   with col1:
-    st.metric("Total Courses", len(df))
+    with col1:
+        st.metric("Total Courses", len(df))
+
     with col2:
         st.metric("Total Records", len(df))
 
@@ -75,7 +78,6 @@ try:
 
     if "CourseType" in df.columns:
         type_counts = df["CourseType"].value_counts()
-
         st.bar_chart(type_counts)
 
     # ==========================================
@@ -107,14 +109,16 @@ try:
             f"{avg_rating:.2f}"
         )
 
-        st.bar_chart(
+        rating_data = (
             df[["CourseName", "CourseRating"]]
-            .set_index("CourseName")
             .head(15)
+            .set_index("CourseName")
         )
 
+        st.bar_chart(rating_data)
+
     # ==========================================
-    # PROJECT RESULTS
+    # MACHINE LEARNING RESULTS
     # ==========================================
     st.header("Machine Learning Model Results")
 
@@ -122,7 +126,6 @@ try:
 
     with col1:
         st.subheader("Demand Prediction")
-
         st.metric("Best Model", "Tuned Random Forest")
         st.metric("MAE", "5.63")
         st.metric("RMSE", "7.18")
@@ -135,7 +138,6 @@ try:
 
     with col2:
         st.subheader("Revenue Prediction")
-
         st.metric("Best Model", "Tuned Gradient Boosting")
         st.metric("MAE", "₹1,545.91")
         st.metric("RMSE", "₹1,861.44")
