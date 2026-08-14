@@ -27,8 +27,10 @@ st.divider()
 # ==========================================
 @st.cache_data
 def load_data():
-    return pd.read_excel("EduPro Online Platform.xlsx")
-
+    return pd.read_excel(
+        "EduPro Online Platform.xlsx",
+        sheet_name="Courses"
+    )
 
 try:
     df = load_data()
